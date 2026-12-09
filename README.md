@@ -1,11 +1,43 @@
-<div align="center">
+# Pulse IQ
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Full-stack biometric readiness, HRV telemetry analytics, and downloadable source archive separated cleanly into `frontend/`, `backend/`, and `database/` layers.
 
-  <h1>Built with AI Studio</h2>
+## Project Architecture
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```text
+pulse-iq/
+├── frontend/                  # React + Tailwind CSS client application
+│   ├── api/pulseClient.ts     # Typed HTTP client for backend endpoints
+│   ├── components/            # Modular dashboard, waveform lab, ledger & archive views
+│   ├── data/                  # Client helpers & readiness calculation
+│   ├── types/                 # Shared TypeScript interfaces
+│   ├── App.tsx                # Workspace shell
+│   └── index.css              # Tailwind CSS v4 configuration
+├── backend/                   # Express REST API & middleware
+│   ├── config/env.ts          # Environment variable loader
+│   ├── controllers/           # Request validation & ZIP packaging logic
+│   ├── routes/                # Modular Express routers (/api/health, /api/readings, /api/download-zip)
+│   └── app.ts                 # Express + Vite/static application factory
+├── database/                  # SQLite persistence layer (node:sqlite)
+│   ├── connection.ts          # Connection manager with WAL mode & schema bootstrap
+│   ├── schema.sql             # SQL DDL for pulse_readings table
+│   ├── seed.ts                # Idempotent initial biometric dataset seeder
+│   └── readingsRepository.ts  # Parameterized SQL queries (select, insert, delete)
+└── server.ts                  # Application entry point
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+The Express API, SQLite database, and Vite frontend run together on `http://localhost:3000`.
+
+## Production Build
+
+```bash
+npm run build
+NODE_ENV=production npm start
+```
